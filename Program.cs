@@ -18,49 +18,51 @@ namespace Medvedev
         public static void Main(string[] args)
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
+            int n1 = BankAccountFactory.CreateAccount(1000m, AccountType.Savings);
+            int n2 = BankAccountFactory.CreateAccount(1000m, AccountType.Savings);
+            int n3 = BankAccountFactory.CreateAccount(500m, AccountType.Savings);
+            int n4 = BankAccountFactory.CreateAccount(1000m, AccountType.Credit);
 
-            BankAccountFactory factory = new BankAccountFactory();
+            BankAccount a = BankAccountFactory.GetAccount(n1);
+            BankAccount b = BankAccountFactory.GetAccount(n2);
+            BankAccount c = BankAccountFactory.GetAccount(n3);
+            BankAccount d = BankAccountFactory.GetAccount(n4);
 
-            int number1 = factory.CreateAccount();
-            int number2 = factory.CreateAccount(1000m, AccountType.Savings);
-            int number3 = factory.CreateAccount(500m);
+            Console.WriteLine("=== Информация о счетах ===");
+            Console.WriteLine(a);
+            Console.WriteLine(b);
+            Console.WriteLine(c);
+            Console.WriteLine(d);
 
-            Console.WriteLine($"Создано счетов: {factory.Count}");
-            Console.WriteLine();
+            Console.WriteLine("\n=== Сравнение == на равенство (баланс + тип) ===");
+            Console.WriteLine($"a == b (1000 Savings vs 1000 Savings): {a == b}");
+            Console.WriteLine($"a == c (1000 Savings vs 500 Savings):  {a == c}");
+            Console.WriteLine($"a == d (1000 Savings vs 1000 Credit):  {a == d}");
+            Console.WriteLine($"a == a (тот же объект):                 {a == a}");
 
-            Console.WriteLine("--- Счёт № 1 ---");
-            BankAccount bank1 = factory.GetAccount(number1);
-            bank1.Access();
-            bank1.Conclusion();
+            Console.WriteLine("\n=== Сравнение != ===");
+            Console.WriteLine($"a != b: {a != b}");
+            Console.WriteLine($"a != c: {a != c}");
 
-            Console.WriteLine();
-            Console.WriteLine("--- Счёт № 2 ---");
-            BankAccount bank2 = factory.GetAccount(number2);
-            bank2.Access();
-            bank2.Conclusion();
+            Console.WriteLine("\n=== Сравнение с null ===");
+            BankAccount nullAcc = null;
+            Console.WriteLine($"a == null:       {a == nullAcc}");
+            Console.WriteLine($"null == a:       {nullAcc == a}");
+            Console.WriteLine($"null == null:    {nullAcc == null}");
+            Console.WriteLine($"a != null:       {a != nullAcc}");
 
-            Console.WriteLine();
-            Console.WriteLine("--- Счёт № 3 (без интерактива) ---");
-            BankAccount bank3 = factory.GetAccount(number3);
-            bank3.Conclusion();
+            Console.WriteLine("\n=== Equals ===");
+            Console.WriteLine($"a.Equals(b):       {a.Equals(b)}");
+            Console.WriteLine($"a.Equals(c):       {a.Equals(c)}");
+            Console.WriteLine($"a.Equals(null):    {a.Equals(null)}");
+            Console.WriteLine($"a.Equals(\"x\"):     {a.Equals("x")}");
 
-            Console.WriteLine($"\nПеревод 100 руб. со счёта №{number1} на счёт №{number2}");
-            try
-            {
-                bank2.Transfer(bank1, 100);
-                bank1.Conclusion();
-                bank2.Conclusion();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Ошибка перевода: {ex.Message}");
-            }
-
-            Console.WriteLine($"\nЗакрытие счёта №{number3}...");
-            bool closed = factory.CloseAccount(number3);
-            Console.WriteLine(closed ? "Счёт закрыт." : "Не удалось закрыть счёт.");
-            Console.WriteLine($"Счетов осталось: {factory.Count}");
-
+            Console.WriteLine("\n=== GetHashCode ===");
+            Console.WriteLine($"a.GetHashCode(): {a.GetHashCode()}");
+            Console.WriteLine($"b.GetHashCode(): {b.GetHashCode()}");
+            Console.WriteLine($"c.GetHashCode(): {c.GetHashCode()}");
+            Console.WriteLine($"a и b равны → хеши совпадают:  {a.GetHashCode() == b.GetHashCode()}");
+            Console.WriteLine($"a и c не равны → хеши различны: {a.GetHashCode() != c.GetHashCode()}");
         }
     }
 }

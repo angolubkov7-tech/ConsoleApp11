@@ -144,5 +144,30 @@ namespace ConsoleApp11.Classes1
             fromAccount.balance -= amount;
             this.balance += amount;
         }
+
+        public static bool operator ==(BankAccount a, BankAccount b)
+        {
+            if (ReferenceEquals(a, null) ||  ReferenceEquals(b, null)) return false;
+            if (ReferenceEquals(a, null) &&  ReferenceEquals(b, null)) return true;
+
+            return a.balance == b.balance && a.type == b.type;
+        }
+
+        public static bool operator !=(BankAccount a, BankAccount b) { return !(a == b); }
+
+        public override bool Equals(object obj)
+        {
+            BankAccount other = obj as BankAccount;
+            if (other == null) return false;
+            return this == other;
+        }
+
+        public override int GetHashCode()
+        {
+            int hash = 17;
+            hash = hash * 31 + balance.GetHashCode();
+            hash = hash * 31 + type.GetHashCode();
+            return hash;
+        }
     }
-}
+}   
