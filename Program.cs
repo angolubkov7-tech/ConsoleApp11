@@ -249,10 +249,6 @@ namespace Medvedev
             Console.WriteLine(closed ? "Счёт закрыт." : "Не удалось закрыть счёт.");
             Console.WriteLine($"Счетов осталось: {factory.Count}");
 
-            BankAccount closedAccount = factory.GetAccount(number3);
-            Console.WriteLine(closedAccount == null
-                ? $"Счёт №{number3} больше не существует."
-                : $"Счёт №{number3} всё ещё доступен.");
         }
     }
 }
