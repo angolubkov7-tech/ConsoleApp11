@@ -43,10 +43,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Classes1\Class1_1.cs" />
-    <Compile Include="Classes1\Class1_2.cs" />
-    <Compile Include="Classes\Class1.cs" />
-    <Compile Include="Classes\Class2.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
